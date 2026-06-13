@@ -1,0 +1,53 @@
+# remarkable_sync configuration template.
+#
+# Copy this file to config.yaml and fill in the values for THIS machine.
+# config.yaml is gitignored and never committed - it holds machine-specific
+# paths. Nothing here is hardcoded in the script.
+
+# Document source:
+#   rmapi  - the real reMarkable Cloud, via the rmapi binary (production +
+#            real testing once rmapi is authenticated on this machine).
+#   local  - a folder of fixture documents on disk, for dev/testing the sync
+#            pipeline without a reMarkable account (see fixtures/).
+source: rmapi
+
+# Path to the Raw/ReMarkable folder inside the Obsidian vault.
+# The script ONLY ever writes inside this folder.
+#   Windows dev example: "C:/Users/you/Desktop/test-vault/Raw/ReMarkable"
+#   Fedora deploy:       "/home/notvisal/Desktop/jethro's meridian/Raw/ReMarkable"
+vault_raw_path: "REPLACE_WITH_VAULT_RAW_PATH"
+
+# Where the state/hash cache and temporary working files live.
+# Leave blank ("") to use an OS-appropriate user cache directory automatically
+# (Windows: %LOCALAPPDATA%, Linux: ~/.cache). Override only if you want to.
+cache_dir: ""
+
+# Log file path. Leave blank ("") for an OS-appropriate default
+# (Windows: %LOCALAPPDATA%\...\Logs, Linux: ~/.local/state or ~/.cache).
+log_path: ""
+
+# Options for the rmapi source.
+rmapi:
+  # Path to the rmapi binary. Leave as "rmapi" if it is on your PATH.
+  binary: "rmapi"
+
+# Options for the local (fixture) source - dev/testing only.
+local:
+  # Folder containing fixture document subfolders. Each subfolder has a
+  # meta.json plus optional text.md and/or annotated.pdf. See fixtures/.
+  fixture_dir: ""
+
+# OCR for handwritten/annotated PDFs (Phase 3, optional).
+# OCR is never required - if ocrmypdf/Tesseract aren't installed the sync still
+# completes and just skips OCR.
+ocr:
+  # engine: auto | tesseract | gcv | off
+  #   auto      - use Tesseract (via ocrmypdf) when installed, else skip (default)
+  #   tesseract - require Tesseract; skip with a warning if not installed
+  #   gcv       - Google Cloud Vision (needs GOOGLE_APPLICATION_CREDENTIALS and
+  #               the google-cloud-vision package); writes a .ocr.txt sidecar
+  #   off       - never run OCR
+  # The env var REMARKABLE_SYNC_OCR_ENGINE overrides this value if set.
+  engine: auto
+  # Tesseract language code(s), e.g. "eng" or "eng+fra".
+  language: eng

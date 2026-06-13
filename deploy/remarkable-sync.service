@@ -1,0 +1,32 @@
+[Unit]
+Description=Sync reMarkable Cloud documents into the Obsidian vault
+# Don't run if there's no network (rmapi needs the cloud).
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+
+# --- EDIT THESE PATHS FOR YOUR MACHINE ---------------------------------------
+# Absolute path to the cloned repo:
+WorkingDirectory=%h/remarkable-obsidian-sync
+# Absolute path to the venv python + the script:
+ExecStart=%h/remarkable-obsidian-sync/.venv/bin/python3 %h/remarkable-obsidian-sync/remarkable_sync.py
+# -----------------------------------------------------------------------------
+
+# Make sure rmapi (in ~/.local/bin) is findable:
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+# Optional: enable healthcheck pings (uncomment + set your URL):
+# Environment=REMARKABLE_SYNC_HEALTHCHECK_URL=https://hc-ping.com/your-uuid-here
+
+# Optional: prefer Google Cloud Vision OCR (uncomment + set credentials):
+# Environment=REMARKABLE_SYNC_OCR_ENGINE=gcv
+# Environment=GOOGLE_APPLICATION_CREDENTIALS=%h/remarkable-obsidian-sync/gcv-key.json
+
+# Be a polite background job.
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=default.target

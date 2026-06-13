@@ -1,0 +1,16 @@
+# Optional OCR dependencies (Phase 3). The tool works WITHOUT these - OCR is
+# simply skipped if they are absent. Install only if you want searchable PDFs.
+#
+#   pip install -r requirements-ocr.txt
+#
+# NOTE: ocrmypdf also needs the Tesseract OCR engine installed as a system
+# package (it is NOT a pip dependency). See README.md "OCR setup":
+#   Fedora:  sudo dnf install tesseract
+#   Windows: choco install tesseract   (or the UB-Mannheim installer)
+
+ocrmypdf>=15.0          # default offline OCR (drives Tesseract), adds PDF text layer
+
+# Optional higher-accuracy handwriting OCR via Google Cloud Vision.
+# Requires GOOGLE_APPLICATION_CREDENTIALS pointing at a service-account key and
+# REMARKABLE_SYNC_OCR_ENGINE=gcv. Never required.
+google-cloud-vision>=3.4

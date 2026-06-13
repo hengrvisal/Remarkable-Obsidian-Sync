@@ -1,0 +1,14 @@
+[Unit]
+Description=Run the reMarkable -> Obsidian sync on a schedule
+
+[Timer]
+# Run ~5 minutes after boot, then every 30 minutes.
+OnBootSec=5min
+OnUnitActiveSec=30min
+# Tolerate the machine being asleep/off — run as soon as it's back.
+Persistent=true
+# Add a little randomness so it doesn't hammer the cloud at exact :00/:30.
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

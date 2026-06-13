@@ -1,0 +1,44 @@
+# Local machine-specific config (created from config.example.yaml) - NEVER commit
+config.yaml
+.env
+
+# rmapi token / config directory (default storage location)
+.rmapi
+rmapi.conf
+
+# State / hash cache and downloaded/extracted working files
+cache/
+work/
+state.json
+
+# Log files
+*.log
+logs/
+cron.out
+
+# Google Cloud Vision service-account key (Phase 3, optional) - NEVER commit
+gcv-key.json
+*-key.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Local test run artifacts (dev only)
+_testrun/
+
+# Internal planning doc (not part of the published project)
+Goal.md

@@ -1,0 +1,15 @@
+# Normalize line endings: store text as LF in the repo (this project is
+# developed on Windows but deployed on Linux, so LF in-repo is what we want).
+* text=auto eol=lf
+
+# Shell scripts and systemd units must stay LF even on Windows checkouts.
+*.sh text eol=lf
+*.service text eol=lf
+*.timer text eol=lf
+
+# Binary files — never apply line-ending conversion (would corrupt them).
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.rmdoc binary

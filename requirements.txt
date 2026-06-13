@@ -1,0 +1,13 @@
+# Core dependencies (required)
+pyyaml>=6.0          # config.yaml parsing
+platformdirs>=4.0    # OS-appropriate cache/log directories
+
+# Conversion (optional but recommended for the real rmapi source)
+# rmscene parses reMarkable v6 (.rm) files; rmc renders them to PDF/Markdown.
+rmscene>=0.5.0       # extract typed text from .rm pages
+rmc>=0.2.0           # render handwritten pages to PDF
+pypdf>=4.0           # merge per-page PDFs into one document
+
+# NOTE: the reMarkable Cloud client itself is the `rmapi` Go binary
+# (github.com/juruen/rmapi), installed separately - see README.md.
+# It is NOT a pip package.
